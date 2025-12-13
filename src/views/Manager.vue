@@ -25,6 +25,10 @@
         <el-icon><home-filled /></el-icon>
         <span>主页</span>
       </el-menu-item>
+      <el-menu-item index="4">
+        <el-icon><document /></el-icon>
+        <span>个人信息</span>
+      </el-menu-item>
       <el-menu-item index="2">
         <el-icon><document /></el-icon>
         <span>员工数据</span>
@@ -65,6 +69,7 @@ const handleMenuSelect = (index) => {
   if (index === '1') router.push('/manager/home')
   if (index === '2') router.push('/manager/employee')
   if (index === '3') router.push('/login')
+  if (index === '4') router.push('/manager/person')
 }
 </script>
 

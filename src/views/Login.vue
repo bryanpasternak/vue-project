@@ -128,7 +128,7 @@ const handleLogin = () => {
         // 3. 跳转到首页或其他页面
         await router.push('/')
       } else {
-        ElMessage.error(res.data.message || '登录失败')
+        ElMessage.error(res.data.msg || '登录失败')
       }
     } catch (err) {
       console.error(err)

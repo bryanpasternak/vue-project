@@ -12,7 +12,7 @@ const router = createRouter({
             children: [
                 { path: '', meta: { title: '员工数据页面' }, component: () => import('../views/Employee.vue') },
                 { path: 'home', meta: { title: '主页' }, component: () => import('../views/Home.vue') },
-
+                { path: 'person', meta: { title: '个人信息' }, component: () => import('../views/Person.vue') },
 
                 { path: 'employee', meta: { title: '员工数据页面' }, component: () => import('../views/Employee.vue') },
             ]
