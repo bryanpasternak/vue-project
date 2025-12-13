@@ -17,6 +17,8 @@ const router = createRouter({
                 { path: 'employee', meta: { title: '员工数据页面' }, component: () => import('../views/Employee.vue') },
             ]
         },
+        { path: '/login', name: 'Login', meta: { title: '登录页面' }, component: () => import('../views/Login.vue') },
+        { path: '/register', name: 'Register', meta: { title: '注册页面' }, component: () => import('../views/Register.vue') }
         // // 404页面
         // { path: '/404', name: 'NotFound', meta: { title: '404找不到页面' }, component: () => import('../views/404.vue') },
         // // 未匹配路径重定向到404
