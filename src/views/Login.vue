@@ -14,6 +14,14 @@
           label-width="0"
           status-icon
       >
+        <!-- 新增角色选择 -->
+        <el-form-item prop="role">
+          <el-radio-group v-model="loginForm.role" size="large" style="width: 100%">
+            <el-radio-button label="admin" style="width: 50%">管理员登录</el-radio-button>
+            <el-radio-button label="user" style="width: 50%">员工登录</el-radio-button>
+          </el-radio-group>
+        </el-form-item>
+
         <el-form-item prop="username">
           <el-input
               v-model="loginForm.username"
@@ -70,7 +78,8 @@ const router = useRouter()
 // 表单数据
 const loginForm = reactive({
   username: '',
-  password: ''
+  password: '',
+  role: 'user'
 })
 
 // 表单校验规则
@@ -82,6 +91,9 @@ const loginRules = {
   password: [
     { required: true, message: '请输入密码', trigger: 'blur' },
     { min: 6, max: 30, message: '长度在 6 到 30 个字符', trigger: 'blur' }
+  ],
+  role: [
+    { required: true, message: '请选择登录角色', trigger: 'change' }
   ]
 }
 
@@ -99,7 +111,8 @@ const handleLogin = () => {
       // 假设后端接口是 POST /api/login，返回 { code: 200, token: 'xxx', user: { username, role, ... } }
       const res = await axios.post('/loginPage', {
         username: loginForm.username,
-        password: loginForm.password
+        password: loginForm.password,
+        role: loginForm.role
       })
 
       if (res.data.code === "200" || res.data.success) {

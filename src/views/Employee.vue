@@ -306,10 +306,22 @@ const loadEmployees = async () => {
 
     // 关键修复：你的 code 是字符串 "200"
     if (res.data.code === "200" || res.data.code === 200) {
+      // 处理 null 值
+      const processedList = (res.data.data.list || []).map(item => {
+        return {
+          id: item.id ?? 0,
+          name: item.name ?? '',
+          email: item.email ?? '',
+          department: item.department ?? '',
+          salary: item.salary ?? 0,
+          hireDate: item.hireDate ?? ''
+        }
+      })
+
+      tableData.value = processedList
+      total.value = res.data.data.total || 0
       // 你的 data 在 res.data.data 里
       // 里面又有 list 和 total
-      tableData.value = res.data.data.list || []
-      total.value = res.data.data.total || 0
 
       //ElMessage.success(res.data.msg || '加载成功')
     } else {
